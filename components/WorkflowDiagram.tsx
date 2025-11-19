@@ -82,7 +82,7 @@ const nodeNames: Record<string, string> = {
 
 export default function WorkflowDiagram() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(0.5);
+  const [zoom, setZoom] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -169,6 +169,33 @@ export default function WorkflowDiagram() {
     setLastTouchDistance(null);
   }, []);
 
+  // Center content on mount
+  useEffect(() => {
+    if (!isInitialized && containerRef.current) {
+      const container = containerRef.current;
+      const containerWidth = container.clientWidth;
+      const containerHeight = container.clientHeight;
+      
+      // SVG viewBox dimensions: "0 0 3598.03 2462.12"
+      const svgWidth = 3598.03;
+      const svgHeight = 2462.12;
+      
+      // Calculate scale to fit
+      const scaleX = containerWidth / svgWidth;
+      const scaleY = containerHeight / svgHeight;
+      const scale = Math.min(scaleX, scaleY) * zoom;
+      
+      // Calculate centered position
+      const scaledWidth = svgWidth * scale;
+      const scaledHeight = svgHeight * scale;
+      const x = (containerWidth - scaledWidth) / 2;
+      const y = (containerHeight - scaledHeight) / 2;
+      
+      setPosition({ x, y });
+      setIsInitialized(true);
+    }
+  }, [isInitialized, zoom]);
+
   // Prevent page scroll and handle zoom with native wheel event
   useEffect(() => {
     const viewport = containerRef.current;
@@ -189,34 +216,6 @@ export default function WorkflowDiagram() {
       viewport.removeEventListener('wheel', wheelHandler);
     };
   }, []);
-
-  // Initialize zoom and position to fit content on mount
-  useEffect(() => {
-    if (isInitialized || !containerRef.current) return;
-    
-    const viewport = containerRef.current;
-    const viewportWidth = viewport.clientWidth;
-    const viewportHeight = viewport.clientHeight;
-    
-    // SVG viewBox dimensions
-    const svgWidth = 3598.03;
-    const svgHeight = 2462.12;
-    
-    // Calculate zoom to fit entire content with some padding
-    const scaleX = (viewportWidth * 0.95) / svgWidth;
-    const scaleY = (viewportHeight * 0.95) / svgHeight;
-    const fitZoom = Math.min(scaleX, scaleY);
-    
-    // Calculate position to center the content
-    const scaledWidth = svgWidth * fitZoom;
-    const scaledHeight = svgHeight * fitZoom;
-    const offsetX = (viewportWidth - scaledWidth) / 2;
-    const offsetY = (viewportHeight - scaledHeight) / 2;
-    
-    setZoom(fitZoom);
-    setPosition({ x: offsetX, y: offsetY });
-    setIsInitialized(true);
-  }, [isInitialized]);
 
   const currentDescription = hoveredNode && nodeDescriptions[hoveredNode] 
     ? nodeDescriptions[hoveredNode]
@@ -240,7 +239,7 @@ export default function WorkflowDiagram() {
           className={styles.svgWrapper}
           style={{
             transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,
-            transformOrigin: '0 0',
+            transformOrigin: 'center center',
           }}
         >
           {/* Load the SVG as an image */}
@@ -249,8 +248,6 @@ export default function WorkflowDiagram() {
             alt="n8n Workflow Diagram"
             className={styles.workflowSvg}
             draggable={false}
-            width="3598.03"
-            height="2462.12"
           />
           
           {/* Overlay invisible hover zones on top of the SVG */}
@@ -258,8 +255,6 @@ export default function WorkflowDiagram() {
             className={styles.hoverOverlay}
             viewBox="0 0 3598.03 2462.12"
             preserveAspectRatio="xMidYMid meet"
-            width="3598.03"
-            height="2462.12"
           >
             {Object.entries(nodePositions).map(([nodeId, pos]) => (
               <g
