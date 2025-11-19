@@ -241,8 +241,8 @@ export default function WorkflowDiagramReels() {
       // Quick fix: adjust position for mobile
       const isMobile = window.innerWidth <= 768;
       if (isMobile) {
-        x = x - 100; // Move left
-        y = y - 80;  // Move up
+        x = x - 50; // Move left
+        y = y - 50;  // Move up
       }
       
       setPosition({ x, y });
