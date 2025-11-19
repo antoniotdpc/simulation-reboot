@@ -13,7 +13,7 @@ interface ProjectDetailProps {
 const projectContent = {
   production: {
     title: "PRODUCTION AGENT",
-    description: "This workflow watches the GGWEB website for new jobs, reads the job sheets, and saves clean data into Supabase. Then it creates Trello cards with all the relevant information formatted, finds the correct Google Drive folder, generates file names with all the printing specifications, and sends everything you need to Telegram so each job is ready to produce.",
+    description: "This workflow monitors the GGWEB website for new jobs, reads the job sheets, and stores structured data in Supabase. It then creates formatted Trello cards, locates the corresponding Google Drive folder, generates standardized filenames with all printing specifications, and sends a complete summary to Telegram. Each job is delivered fully organized and ready for production.",
     showWorkflow: true,
     workflowType: "production" as const,
   },
@@ -23,19 +23,19 @@ const projectContent = {
     tools: [
       {
         name: "Automatic Tiling & Overlap Generator",
-        description: "Automatically divides a large artwork into print-ready tiles based on your chosen vinyl width. You select one of three roll sizes, set the overlap value, and choose whether the tiling should run vertically or horizontally. The script then slices the artwork into perfectly aligned tiles with the exact overlap needed for printing and installation, removing all manual slicing work."
+        description: "Divides large artwork into print-ready tiles based on a selected vinyl width. Offers three predefined roll sizes, customizable overlap, and a choice between vertical or horizontal tiling. Generates perfectly aligned tiles with the exact overlap needed for production and installation, removing all manual slicing work."
       },
       {
         name: "Manual Tiling Using Custom Cut Lines",
-        description: "Generates tiles using custom cut lines you place directly in the file. Instead of selecting a roll size, the script reads your guide lines to determine the exact tile widths and heights, then applies the chosen overlap to every division. Ideal for cases where you want full control over tile sizes or need irregular divisions."
+        description: "Creates tiles using custom cut lines placed directly inside the file. Instead of relying on roll sizes, the script reads guide lines to determine tile dimensions and applies the selected overlap to each division. Useful for layouts that require irregular tile sizes or complete manual control over the divisions."
       },
       {
         name: "Auto-Fill Template Duplicator",
-        description: "Duplicates a template artboard into many variations and fills each copy with different data you provide. You select the text fields, enter all the lists of values, and the script builds a grid of artboards, preserving all formatting, masks, groups, and layout while swapping only the text. Perfect for creating large batches of similar items — labels, IDs, tags, tickets, QR codes — in one single operation."
+        description: "Duplicates a template artboard into multiple variations and fills each copy with provided data values. After selecting the text fields, the script collects all lists of values, builds a grid of artboards, and preserves all formatting, masks, groups, and structure while replacing only the text. Ideal for generating large batches of similar designs such as labels, badges, tickets, or tags in one automated pass."
       },
       {
         name: "Validation Sheet Builder",
-        description: "Creates a complete validation sheet automatically from multiple PDFs. It reads the filenames to extract client and job information, imports the artwork into a pre-built template, adds measurements and layout details, and exports a final validation PDF ready to send for approval. This eliminates all the repetitive tasks in validation-sheet creation: resizing artwork, placing files, labeling, adding dimensions, and exporting."
+        description: "Creates a complete validation sheet automatically from multiple PDF files. Reads filenames to extract client and job details, imports artwork into a template, adds measurements and layout information, and exports a final validation PDF ready for approval. Eliminates repetitive steps such as resizing, positioning, labeling, adding dimensions, and exporting."
       }
     ]
   },
