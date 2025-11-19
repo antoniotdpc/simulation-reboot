@@ -235,7 +235,7 @@ export default function WorkflowDiagramReels() {
     };
   }, []);
 
-  // Initialize zoom to fit content on mount
+  // Initialize zoom and position to fit content on mount
   useEffect(() => {
     if (isInitialized || !containerRef.current) return;
     
@@ -252,7 +252,14 @@ export default function WorkflowDiagramReels() {
     const scaleY = (viewportHeight * 0.95) / svgHeight;
     const fitZoom = Math.min(scaleX, scaleY);
     
+    // Calculate position to center the content
+    const scaledWidth = svgWidth * fitZoom;
+    const scaledHeight = svgHeight * fitZoom;
+    const offsetX = (viewportWidth - scaledWidth) / 2;
+    const offsetY = (viewportHeight - scaledHeight) / 2;
+    
     setZoom(fitZoom);
+    setPosition({ x: offsetX, y: offsetY });
     setIsInitialized(true);
   }, [isInitialized]);
 
