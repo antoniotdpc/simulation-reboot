@@ -52,6 +52,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .scroll-container {
+  scroll-snap-type: y mandatory;
   scroll-snap-stop: always;
   scroll-padding: 0;
   -webkit-overflow-scrolling: touch;
@@ -71,6 +72,45 @@ body::-webkit-scrollbar-thumb {
   height: 0 !important;
   background: transparent !important;
   -webkit-appearance: none !important;
+}
+
+.slide-snap {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  -webkit-transform: translateZ(0); /* Force hardware acceleration */
+  transform: translateZ(0);
+}
+
+/* Mobile-specific scroll improvements */
+@media (max-width: 768px) {
+  .scroll-container {
+    /* Ensure smooth native scroll on mobile */
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Extra aggressive scrollbar hiding for mobile */
+  .scroll-container,
+  .scroll-container * {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  
+  .scroll-container::-webkit-scrollbar,
+  .scroll-container *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    -webkit-appearance: none !important;
+  }
+  
+  /* Hide iOS scroll indicator */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .scroll-container::-webkit-scrollbar-thumb {
+    background-color: transparent !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

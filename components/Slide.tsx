@@ -99,7 +99,7 @@ const Slide = forwardRef<HTMLDivElement, SlideProps>(({ content, isLoading = fal
     }`;
 
     return (
-      <div ref={ref} className="relative h-screen w-screen overflow-hidden">
+      <div ref={ref} className="relative h-screen w-screen overflow-hidden slide-snap">
         <div
           className={titleClasses}
           style={{
@@ -119,7 +119,7 @@ const Slide = forwardRef<HTMLDivElement, SlideProps>(({ content, isLoading = fal
 
   // Layout normal (esquerda)
   return (
-    <div ref={ref} className="relative h-screen w-screen overflow-hidden">
+    <div ref={ref} className="relative h-screen w-screen overflow-hidden slide-snap">
       <div
         className={`absolute top-0 left-0 h-screen box-border opacity-100 relative z-10 text-white text-responsive ${styles.contentContainer}`}
         style={{

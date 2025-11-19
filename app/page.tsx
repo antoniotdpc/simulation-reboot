@@ -242,48 +242,17 @@ export default function Home() {
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      // Allow scrolling but prevent browser pull-to-refresh on some devices
-      if (scrollerRef.current && scrollerRef.current.scrollTop === 0 && e.touches[0].clientY > touchStartY) {
+      // Only prevent pull-to-refresh at the very top
+      const scroller = scrollerRef.current;
+      if (scroller && scroller.scrollTop === 0 && e.touches[0].clientY > touchStartY) {
         e.preventDefault();
       }
+      // Don't prevent normal scroll - let CSS scroll-snap handle it
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
-      if (isAnimating || !isMounted) {
-        return;
-      }
-
-      const scroller = scrollerRef.current;
-      if (!scroller) return;
-
-      const touchEndY = e.changedTouches[0].clientY;
-      const touchDuration = Date.now() - touchStartTime;
-      const touchDistance = touchStartY - touchEndY;
-      
-      // Minimum swipe distance (50px) and maximum duration (300ms) for gesture detection
-      const minSwipeDistance = 50;
-      const maxSwipeDuration = 300;
-
-      if (Math.abs(touchDistance) > minSwipeDistance && touchDuration < maxSwipeDuration) {
-        const slideHeight = window.innerHeight;
-        const currentScroll = scroller.scrollTop;
-        const currentSlide = Math.round(currentScroll / slideHeight);
-        
-        let targetSlide = currentSlide;
-        
-        if (touchDistance > 0) {
-          // Swiped up - go to next slide
-          targetSlide = Math.min(currentSlide + 1, slides.length - 1);
-        } else {
-          // Swiped down - go to previous slide
-          targetSlide = Math.max(currentSlide - 1, 0);
-        }
-        
-        if (targetSlide !== currentSlide) {
-          isAnimating = true;
-          smoothScrollTo(targetSlide * slideHeight, SCROLL_DURATION);
-        }
-      }
+      // Don't interfere - let CSS scroll-snap handle all touch scrolling
+      // Custom animation was preventing native scroll behavior
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -349,10 +318,12 @@ export default function Home() {
 
     const scroller = scrollerRef.current;
     if (scroller) {
+      // Desktop: Use custom wheel handler for precise control
       scroller.addEventListener("wheel", handleWheel, { passive: false });
-      scroller.addEventListener("touchstart", handleTouchStart, { passive: false });
-      scroller.addEventListener("touchmove", handleTouchMove, { passive: false });
-      scroller.addEventListener("touchend", handleTouchEnd, { passive: false });
+      // Mobile: Use passive listeners for better performance, let CSS scroll-snap handle snapping
+      scroller.addEventListener("touchstart", handleTouchStart, { passive: true });
+      scroller.addEventListener("touchmove", handleTouchMove, { passive: false }); // Need non-passive to prevent pull-to-refresh
+      // No touchend handler - let native scroll-snap work
     }
 
     // Add keyboard listener to window
@@ -374,7 +345,6 @@ export default function Home() {
         scroller.removeEventListener("wheel", handleWheel);
         scroller.removeEventListener("touchstart", handleTouchStart);
         scroller.removeEventListener("touchmove", handleTouchMove);
-        scroller.removeEventListener("touchend", handleTouchEnd);
       }
       window.removeEventListener("keydown", handleKeyDown);
     };
@@ -435,7 +405,7 @@ export default function Home() {
           </div>
           <div
             ref={scrollerRef}
-            className="h-screen overflow-y-scroll scroll-container scroll-auto scrollbar-none [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar-track]:hidden [&::-webkit-scrollbar-thumb]:hidden relative"
+            className="h-screen overflow-y-auto scroll-container relative"
             style={{ 
               scrollbarWidth: 'none',
               msOverflowStyle: 'none',
