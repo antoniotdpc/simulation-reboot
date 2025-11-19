@@ -182,7 +182,7 @@
   }
 
   .toolName {
-    font-size: clamp(1.3rem, 5.5vw, 1.6rem) !important;
+    font-size: clamp(1.1rem, 4.5vw, 1.3rem) !important;
   }
 
   .toolDescription {
