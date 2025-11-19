@@ -54,13 +54,6 @@ export default function ProjectDetail({ projectType, onClose }: ProjectDetailPro
     <div className={styles.detailPanel}>
       <div className={styles.detailContent}>
         <h2 className={styles.detailTitle}>{content.title}</h2>
-        <button 
-          onClick={onClose} 
-          className={styles.backButton}
-          aria-label="Go back"
-        >
-          Go back
-        </button>
         <div className={styles.contentWrapper}>
           <div className={styles.leftSection}>
             {'description' in content && content.description && (
@@ -78,6 +71,13 @@ export default function ProjectDetail({ projectType, onClose }: ProjectDetailPro
                 ))}
               </div>
             )}
+            <button 
+              onClick={onClose} 
+              className={styles.backButton}
+              aria-label="Go back"
+            >
+              Go back
+            </button>
           </div>
           {content.showWorkflow && 'workflowType' in content && (
             content.workflowType === 'production' ? <WorkflowDiagram /> : <WorkflowDiagramReels />

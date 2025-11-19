@@ -20,7 +20,6 @@
   padding: 0;
   margin-top: 1.5rem;
   text-align: left;
-  order: 5;
 }
 
 .backButton:hover {
@@ -57,7 +56,6 @@
   text-align: left;
   margin: 0;
   flex-shrink: 0;
-  order: 1;
 }
 
 .detailDescription {
@@ -90,7 +88,6 @@
   width: 100%;
   gap: 3rem;
   padding-right: 3rem;
-  order: 2;
 }
 
 .toolsContainer {
@@ -155,11 +152,11 @@
     flex-direction: column;
     padding-right: 0;
     gap: 2rem;
-    order: 3;
   }
 
   .leftSection {
     width: 100%;
+    position: static;
   }
 
   .detailDescription {
