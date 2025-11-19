@@ -231,7 +231,7 @@ export default function WorkflowDiagramReels() {
       const scaleX = containerWidth / svgWidth;
       const scaleY = containerHeight / svgHeight;
       const isMobile = window.innerWidth <= 768;
-      const mobileZoomBoost = isMobile ? 1.15 : 1; // Add 15% zoom on mobile
+      const mobileZoomBoost = isMobile ? 1.4 : 1; // Add 40% zoom on mobile
       const scale = Math.min(scaleX, scaleY) * zoom * mobileZoomBoost;
       
       // Calculate centered position
@@ -242,7 +242,7 @@ export default function WorkflowDiagramReels() {
       
       // Quick fix: adjust position for mobile
       if (isMobile) {
-        x = x - 52; // Move left
+        x = x - 50; // Move left
         y = y - 50;  // Move up
       }
       
