@@ -15,5 +15,17 @@
 .messageInput {
   min-height: 40px;
   max-height: 120px;
+  touch-action: manipulation;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .chatContainer {
+    width: calc(100vw - 24px) !important;
+    bottom: 12px !important;
+    right: 12px !important;
+    height: 50vh !important;
+    min-height: 300px !important;
+  }
 }
 

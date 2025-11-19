@@ -19,12 +19,17 @@ body {
   color: #FFF;
   overflow-x: hidden;
   font-family: var(--font-space-grotesk, 'Space Grotesk', system-ui, arial);
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .scroll-container {
   scroll-snap-stop: always;
   scroll-padding: 0;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,6 +3,7 @@
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .backButton {
@@ -16,12 +17,15 @@
   letter-spacing: 0.05em;
   cursor: pointer;
   transition: opacity 0.3s ease, transform 0.3s ease;
-  padding: 0;
+  padding: 0.5rem;
   margin-top: 1.5rem;
   text-align: left;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.backButton:hover {
+.backButton:hover,
+.backButton:active {
   opacity: 1;
   transform: translateX(-2px);
 }
@@ -36,6 +40,24 @@
   padding: 4rem 0 2rem 3rem;
   overflow-y: auto;
   gap: 2rem;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+@media (max-width: 768px) {
+  .detailContent {
+    padding: 2rem 1rem 2rem 1.5rem;
+  }
+
+  .contentWrapper {
+    flex-direction: column;
+    padding-right: 1rem;
+  }
+
+  .toolsContainer {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
 }
 
 .detailTitle {

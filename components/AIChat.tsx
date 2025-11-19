@@ -58,9 +58,10 @@ export default function AIChat() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 w-[420px] max-w-[calc(100vw-48px)] h-[60vh] min-h-[400px] max-h-[700px] z-[100] bg-black border border-purple-500/30 rounded-lg shadow-2xl flex flex-col sm:w-[480px] md:w-[520px]"
+      className="fixed bottom-6 right-6 w-[420px] max-w-[calc(100vw-48px)] h-[60vh] min-h-[400px] max-h-[700px] z-[100] bg-black border border-purple-500/30 rounded-lg shadow-2xl flex flex-col sm:w-[480px] md:w-[520px] touch-action-pan-y"
       role="complementary"
       aria-label="Chat com IA"
+      style={{ WebkitTapHighlightColor: 'transparent' }}
     >
       <div className="px-4 py-3 border-b border-purple-500/30 flex items-center justify-between">
         <h3 className="text-sm font-light text-white">Chat com IA</h3>
@@ -76,7 +77,7 @@ export default function AIChat() {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-none [&::-webkit-scrollbar]:hidden">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-none [&::-webkit-scrollbar]:hidden" style={{ WebkitOverflowScrolling: 'touch', overscrollBehaviorY: 'contain' }}>
         {messages.length === 0 && (
           <div className="text-center text-gray-500 text-sm mt-8">
             Olá! Como posso ajudá-lo?
@@ -138,7 +139,8 @@ export default function AIChat() {
           <button
             onClick={handleSend}
             disabled={!input.trim() || !isConnected}
-            className="px-4 py-2 bg-purple-600 text-white text-sm font-light rounded hover:bg-purple-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-purple-600 text-white text-sm font-light rounded hover:bg-purple-700 active:bg-purple-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{ WebkitTapHighlightColor: 'transparent', touchAction: 'manipulation' }}
           >
             Enviar
           </button>

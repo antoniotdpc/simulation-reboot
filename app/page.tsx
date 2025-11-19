@@ -155,6 +155,8 @@ export default function Home() {
     let isAnimating = false;
     let animationFrame: number | null = null;
     let isMounted = true;
+    let touchStartY = 0;
+    let touchStartTime = 0;
     
     const customEase = (t: number): number => {
       // Começa mais rápido, depois desacelera suavemente
@@ -235,7 +237,53 @@ export default function Home() {
     };
 
     const handleTouchStart = (e: TouchEvent) => {
-      e.preventDefault();
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      // Allow scrolling but prevent browser pull-to-refresh on some devices
+      if (scrollerRef.current && scrollerRef.current.scrollTop === 0 && e.touches[0].clientY > touchStartY) {
+        e.preventDefault();
+      }
+    };
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (isAnimating || !isMounted) {
+        return;
+      }
+
+      const scroller = scrollerRef.current;
+      if (!scroller) return;
+
+      const touchEndY = e.changedTouches[0].clientY;
+      const touchDuration = Date.now() - touchStartTime;
+      const touchDistance = touchStartY - touchEndY;
+      
+      // Minimum swipe distance (50px) and maximum duration (300ms) for gesture detection
+      const minSwipeDistance = 50;
+      const maxSwipeDuration = 300;
+
+      if (Math.abs(touchDistance) > minSwipeDistance && touchDuration < maxSwipeDuration) {
+        const slideHeight = window.innerHeight;
+        const currentScroll = scroller.scrollTop;
+        const currentSlide = Math.round(currentScroll / slideHeight);
+        
+        let targetSlide = currentSlide;
+        
+        if (touchDistance > 0) {
+          // Swiped up - go to next slide
+          targetSlide = Math.min(currentSlide + 1, slides.length - 1);
+        } else {
+          // Swiped down - go to previous slide
+          targetSlide = Math.max(currentSlide - 1, 0);
+        }
+        
+        if (targetSlide !== currentSlide) {
+          isAnimating = true;
+          smoothScrollTo(targetSlide * slideHeight, SCROLL_DURATION);
+        }
+      }
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -303,6 +351,8 @@ export default function Home() {
     if (scroller) {
       scroller.addEventListener("wheel", handleWheel, { passive: false });
       scroller.addEventListener("touchstart", handleTouchStart, { passive: false });
+      scroller.addEventListener("touchmove", handleTouchMove, { passive: false });
+      scroller.addEventListener("touchend", handleTouchEnd, { passive: false });
     }
 
     // Add keyboard listener to window
@@ -323,6 +373,8 @@ export default function Home() {
       if (scroller) {
         scroller.removeEventListener("wheel", handleWheel);
         scroller.removeEventListener("touchstart", handleTouchStart);
+        scroller.removeEventListener("touchmove", handleTouchMove);
+        scroller.removeEventListener("touchend", handleTouchEnd);
       }
       window.removeEventListener("keydown", handleKeyDown);
     };

@@ -86,13 +86,31 @@
   letter-spacing: 0.05em;
   cursor: pointer;
   transition: color 0.3s ease, transform 0.3s ease;
-  padding: 0;
+  padding: 0.5rem;
   z-index: 20;
   text-align: left;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.goDeeperButton:hover {
+.goDeeperButton:hover,
+.goDeeperButton:active {
   color: white;
   transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+  .contentContainer {
+    width: 85vw !important;
+    padding-top: 8vh !important;
+    padding-left: 5vw !important;
+    padding-right: 5vw !important;
+  }
+
+  .titleSlide {
+    font-size: clamp(1.5rem, 8vw, 3rem);
+    white-space: normal;
+    max-width: 90vw;
+  }
 }
 
