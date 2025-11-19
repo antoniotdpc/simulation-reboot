@@ -21,7 +21,7 @@
   border: none;
   color: white;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  font-size: clamp(0.8rem, 1.4vw, 1.1rem);
   font-weight: 400;
   opacity: 0.8;
   letter-spacing: 0.05em;
@@ -46,10 +46,10 @@
   align-items: flex-start;
   justify-content: flex-start;
   width: 100%;
-  height: 100vh;
-  padding: 1.5rem 3rem 1.5rem 3rem;
-  overflow: hidden;
-  gap: 1rem;
+  height: 100%;
+  padding: 2rem 3rem 1.5rem 3rem;
+  overflow-y: auto;
+  gap: 1.5rem;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   scrollbar-width: none !important;
@@ -69,15 +69,14 @@
 
 @media (max-width: 768px) {
   .detailContent {
-    padding: 0.8rem;
-    overflow: hidden;
+    padding: 1rem;
+    overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none !important;
     -ms-overflow-style: none !important;
     scrollbar-color: transparent transparent !important;
     align-items: stretch;
-    gap: 0.8rem;
-    height: 100vh;
+    gap: 1.5rem;
   }
   
   .detailContent::-webkit-scrollbar,
@@ -96,11 +95,10 @@
     flex-direction: row;
     align-items: center;
     gap: 1rem;
-    flex-shrink: 0;
   }
 
   .detailTitle {
-    font-size: clamp(1.5rem, 7vw, 2.3rem);
+    font-size: clamp(1.3rem, 6vw, 2rem);
     padding: 0;
     flex: 1;
     text-align: left;
@@ -108,41 +106,35 @@
 
   .backButton {
     padding: 0.5rem;
-    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    font-size: clamp(0.75rem, 3.5vw, 1rem);
     text-align: right;
   }
 
   .contentWrapper {
     flex-direction: column !important;
     padding-right: 0;
-    gap: 1rem;
+    gap: 2rem;
     width: 100%;
     align-items: stretch;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
   }
 
   .leftSection {
     width: 100% !important;
     align-items: stretch;
     min-width: 100%;
-    max-width: 100%;
-    overflow-y: auto;
-    flex: 0 0 auto;
   }
 
   .detailDescription {
     max-width: 100%;
     padding: 0;
-    margin-bottom: 0.5rem;
+    margin-bottom: 1rem;
     text-align: left;
-    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    font-size: clamp(1rem, 4.5vw, 1.3rem);
   }
 
   .toolsContainer {
     grid-template-columns: 1fr !important;
-    gap: 1.2rem;
+    gap: 2rem;
     width: 100%;
     margin-top: 0;
     padding: 0;
@@ -155,12 +147,12 @@
 
   .toolName {
     text-align: left;
-    font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
   }
 
   .toolDescription {
     text-align: left;
-    font-size: clamp(0.9rem, 4vw, 1.1rem);
+    font-size: clamp(0.95rem, 4.5vw, 1.2rem);
   }
 
   .workflowSection {
@@ -168,15 +160,12 @@
     margin: 0;
     align-items: stretch;
     min-width: 100%;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
   }
 }
 
 .detailTitle {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-size: clamp(1.3rem, 2.5vw, 2.2rem);
   font-weight: 700;
   color: white;
   opacity: 0.95;
@@ -188,16 +177,16 @@
 
 .detailDescription {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
   font-weight: 300;
   color: white;
   opacity: 0.85;
   letter-spacing: 0.02em;
   text-align: left;
-  line-height: 1.7;
-  max-width: 100%;
+  line-height: 1.8;
+  max-width: 350px;
   margin: 0;
-  padding: 0.5rem 0;
+  padding: 1rem;
   flex-shrink: 0;
 }
 
@@ -205,18 +194,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.5rem;
-  flex: 0 0 auto;
-  min-width: 400px;
-  max-width: 450px;
-  overflow-y: auto;
-  max-height: 100%;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-.leftSection::-webkit-scrollbar {
-  display: none !important;
+  gap: 0;
+  flex: 1;
+  min-width: 300px;
 }
 
 .contentWrapper {
@@ -225,57 +205,52 @@
   align-items: flex-start;
   justify-content: space-between;
   width: 100%;
-  gap: 2rem;
+  gap: 3rem;
   padding-right: 3rem;
   position: relative;
-  flex-wrap: nowrap;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+  flex-wrap: wrap;
 }
 
 .workflowSection {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
+  min-width: 300px;
 }
 
 .toolsContainer {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 0.5rem;
-  max-width: 100%;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem 4rem;
+  margin-top: 1rem;
+  max-width: 900px;
 }
 
 .toolItem {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.8rem;
 }
 
 .toolName {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-size: clamp(0.9rem, 1.5vw, 1.15rem);
   font-weight: 600;
   color: white;
   opacity: 0.95;
   letter-spacing: 0.02em;
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.4;
 }
 
 .toolDescription {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+  font-size: clamp(0.7rem, 1.15vw, 0.9rem);
   font-weight: 300;
   color: white;
   opacity: 0.8;
   letter-spacing: 0.02em;
-  line-height: 1.6;
+  line-height: 1.8;
   margin: 0;
 }
 
