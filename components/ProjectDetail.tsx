@@ -53,16 +53,14 @@ export default function ProjectDetail({ projectType, onClose }: ProjectDetailPro
   return (
     <div className={styles.detailPanel}>
       <div className={styles.detailContent}>
-        <div className={styles.header}>
-          <h2 className={styles.detailTitle}>{content.title}</h2>
-          <button 
-            onClick={onClose} 
-            className={styles.backButton}
-            aria-label="Go back"
-          >
-            Go back
-          </button>
-        </div>
+        <h2 className={styles.detailTitle}>{content.title}</h2>
+        <button 
+          onClick={onClose} 
+          className={styles.backButton}
+          aria-label="Go back"
+        >
+          Go back
+        </button>
         <div className={styles.contentWrapper}>
           <div className={styles.leftSection}>
             {'description' in content && content.description && (
