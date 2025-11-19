@@ -52,8 +52,6 @@ body::-webkit-scrollbar-thumb {
 }
 
 .scroll-container {
-  scroll-snap-type: y mandatory;
-  scroll-snap-stop: always;
   scroll-padding: 0;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
@@ -75,8 +73,6 @@ body::-webkit-scrollbar-thumb {
 }
 
 .slide-snap {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   -webkit-transform: translateZ(0); /* Force hardware acceleration */
   transform: translateZ(0);
 }
@@ -86,6 +82,13 @@ body::-webkit-scrollbar-thumb {
   .scroll-container {
     /* Ensure smooth native scroll on mobile */
     -webkit-overflow-scrolling: touch;
+    scroll-snap-type: y mandatory;
+    scroll-snap-stop: always;
+  }
+  
+  .slide-snap {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
   
   /* Extra aggressive scrollbar hiding for mobile */
