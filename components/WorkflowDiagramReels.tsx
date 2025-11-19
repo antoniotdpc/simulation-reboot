@@ -135,6 +135,7 @@ export default function WorkflowDiagramReels() {
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
+  const [lastTouchDistance, setLastTouchDistance] = useState<number | null>(null);
 
   const handleNodeClick = (nodeId: string) => {
     console.log(`Clicked ${nodeId}`);
@@ -162,6 +163,56 @@ export default function WorkflowDiagramReels() {
 
   const handleMouseLeave = useCallback(() => {
     setIsDragging(false);
+  }, []);
+
+  // Touch handlers for mobile pinch-to-zoom and drag
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    if (e.touches.length === 2) {
+      // Pinch zoom
+      const touch1 = e.touches[0];
+      const touch2 = e.touches[1];
+      const distance = Math.hypot(
+        touch2.clientX - touch1.clientX,
+        touch2.clientY - touch1.clientY
+      );
+      setLastTouchDistance(distance);
+    } else if (e.touches.length === 1) {
+      // Single touch drag
+      setIsDragging(true);
+      setDragStart({ 
+        x: e.touches[0].clientX - position.x, 
+        y: e.touches[0].clientY - position.y 
+      });
+    }
+  }, [position]);
+
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    e.preventDefault();
+    
+    if (e.touches.length === 2 && lastTouchDistance !== null) {
+      // Pinch zoom
+      const touch1 = e.touches[0];
+      const touch2 = e.touches[1];
+      const distance = Math.hypot(
+        touch2.clientX - touch1.clientX,
+        touch2.clientY - touch1.clientY
+      );
+      
+      const delta = (distance - lastTouchDistance) * 0.01;
+      setZoom((prev) => Math.min(Math.max(prev + delta, 0.3), 4));
+      setLastTouchDistance(distance);
+    } else if (e.touches.length === 1 && isDragging) {
+      // Single touch drag
+      setPosition({
+        x: e.touches[0].clientX - dragStart.x,
+        y: e.touches[0].clientY - dragStart.y,
+      });
+    }
+  }, [isDragging, dragStart, lastTouchDistance]);
+
+  const handleTouchEnd = useCallback(() => {
+    setIsDragging(false);
+    setLastTouchDistance(null);
   }, []);
 
   useEffect(() => {
@@ -196,6 +247,9 @@ export default function WorkflowDiagramReels() {
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         onMouseLeave={handleMouseLeave}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
         style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
       >
         <div 
