@@ -101,7 +101,7 @@
 
 @media (max-width: 768px) {
   .contentContainer {
-    width: 85vw !important;
+    width: 90vw !important;
     padding-top: 8vh !important;
     padding-left: 5vw !important;
     padding-right: 5vw !important;
@@ -112,6 +112,23 @@
     white-space: normal;
     max-width: 90vw;
     text-align: center;
+  }
+  
+  /* Make slide text much bigger on mobile */
+  .phrase {
+    white-space: normal !important;
+    width: 100% !important;
+  }
+  
+  /* Small text (contact info) stays proportionally smaller */
+  .phraseSmall {
+    font-size: 4vw !important;
+  }
+  
+  /* Go deeper button sizing for mobile */
+  .goDeeperButton {
+    font-size: 5vw !important;
+    padding: 1rem !important;
   }
 }
 

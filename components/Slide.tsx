@@ -83,10 +83,11 @@ const Slide = forwardRef<HTMLDivElement, SlideProps>(({ content, isLoading = fal
       parts = [<span key={0}>{displayText}</span>];
     }
 
+    const className = phrase.small ? `${styles.phrase} ${styles.phraseSmall}` : styles.phrase;
     const styleProps = phrase.small ? { fontSize: '0.75em' } : {};
 
     return (
-      <div key={index} className={styles.phrase} style={styleProps}>
+      <div key={index} className={className} style={styleProps}>
         {parts}
       </div>
     );
