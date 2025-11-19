@@ -197,7 +197,6 @@
   align-items: flex-start;
   gap: 0;
   flex: 1;
-  min-width: 300px;
 }
 
 .contentWrapper {
@@ -209,14 +208,12 @@
   gap: 3rem;
   padding-right: 3rem;
   position: relative;
-  flex-wrap: wrap;
 }
 
 .workflowSection {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-width: 300px;
 }
 
 .toolsContainer {
