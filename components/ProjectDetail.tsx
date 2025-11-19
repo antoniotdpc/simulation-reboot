@@ -71,19 +71,19 @@ export default function ProjectDetail({ projectType, onClose }: ProjectDetailPro
                 ))}
               </div>
             )}
-            <button 
-              onClick={onClose} 
-              className={styles.backButton}
-              aria-label="Go back"
-            >
-              Go back
-            </button>
           </div>
           {content.showWorkflow && 'workflowType' in content && (
             <div className={styles.workflowSection}>
               {content.workflowType === 'production' ? <WorkflowDiagram /> : <WorkflowDiagramReels />}
             </div>
           )}
+          <button 
+            onClick={onClose} 
+            className={styles.backButton}
+            aria-label="Go back"
+          >
+            Go back
+          </button>
         </div>
       </div>
     </div>
