@@ -249,6 +249,8 @@ export default function WorkflowDiagram() {
             alt="n8n Workflow Diagram"
             className={styles.workflowSvg}
             draggable={false}
+            width="3598.03"
+            height="2462.12"
           />
           
           {/* Overlay invisible hover zones on top of the SVG */}
@@ -256,6 +258,8 @@ export default function WorkflowDiagram() {
             className={styles.hoverOverlay}
             viewBox="0 0 3598.03 2462.12"
             preserveAspectRatio="xMidYMid meet"
+            width="3598.03"
+            height="2462.12"
           >
             {Object.entries(nodePositions).map(([nodeId, pos]) => (
               <g

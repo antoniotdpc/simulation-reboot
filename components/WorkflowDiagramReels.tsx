@@ -294,6 +294,8 @@ export default function WorkflowDiagramReels() {
             alt="Reels System Workflow Diagram"
             className={styles.workflowSvg}
             draggable={false}
+            width="4180.47"
+            height="3507.05"
           />
           
           {/* Overlay invisible hover zones on top of the SVG */}
@@ -301,6 +303,8 @@ export default function WorkflowDiagramReels() {
             className={styles.hoverOverlay}
             viewBox="0 0 4180.47 3507.05"
             preserveAspectRatio="xMidYMid meet"
+            width="4180.47"
+            height="3507.05"
           >
             {Object.entries(nodePositions).map(([nodeId, pos]) => (
               <g
