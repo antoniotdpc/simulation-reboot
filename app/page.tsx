@@ -436,6 +436,11 @@ export default function Home() {
           <div
             ref={scrollerRef}
             className="h-screen overflow-y-scroll scroll-container scroll-auto scrollbar-none [&::-webkit-scrollbar]:hidden relative"
+            style={{ 
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              WebkitOverflowScrolling: 'touch'
+            }}
           >
             <ErrorBoundary
               componentName="Slides"
