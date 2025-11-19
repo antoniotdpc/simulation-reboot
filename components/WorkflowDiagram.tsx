@@ -240,7 +240,7 @@ export default function WorkflowDiagram() {
           className={styles.svgWrapper}
           style={{
             transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,
-            transformOrigin: 'center center',
+            transformOrigin: '0 0',
           }}
         >
           {/* Load the SVG as an image */}
