@@ -435,11 +435,12 @@ export default function Home() {
           </div>
           <div
             ref={scrollerRef}
-            className="h-screen overflow-y-scroll scroll-container scroll-auto scrollbar-none [&::-webkit-scrollbar]:hidden relative"
+            className="h-screen overflow-y-scroll scroll-container scroll-auto scrollbar-none [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar-track]:hidden [&::-webkit-scrollbar-thumb]:hidden relative"
             style={{ 
               scrollbarWidth: 'none',
               msOverflowStyle: 'none',
-              WebkitOverflowScrolling: 'touch'
+              WebkitOverflowScrolling: 'touch',
+              scrollbarColor: 'transparent transparent'
             }}
           >
             <ErrorBoundary

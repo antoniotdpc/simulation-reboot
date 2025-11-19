@@ -42,14 +42,19 @@
   gap: 2rem;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  scrollbar-color: transparent transparent !important;
 }
 
-.detailContent::-webkit-scrollbar {
-  display: none;
-  width: 0;
-  height: 0;
+.detailContent::-webkit-scrollbar,
+.detailContent::-webkit-scrollbar-track,
+.detailContent::-webkit-scrollbar-thumb {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  -webkit-appearance: none !important;
 }
 
 @media (max-width: 768px) {
@@ -59,12 +64,19 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none !important;
     -ms-overflow-style: none !important;
+    scrollbar-color: transparent transparent !important;
   }
   
-  .detailContent::-webkit-scrollbar {
+  .detailContent::-webkit-scrollbar,
+  .detailContent::-webkit-scrollbar-track,
+  .detailContent::-webkit-scrollbar-thumb,
+  .detailContent::-webkit-scrollbar-button {
     display: none !important;
     width: 0 !important;
     height: 0 !important;
+    opacity: 0 !important;
+    background: transparent !important;
+    -webkit-appearance: none !important;
   }
 
   .detailTitle {
