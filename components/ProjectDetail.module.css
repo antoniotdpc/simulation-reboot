@@ -117,10 +117,10 @@
 
 .toolDescription {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(0.55rem, 1vw, 0.78rem);
+  font-size: clamp(0.65rem, 1.15vw, 0.9rem);
   font-weight: 300;
   color: white;
-  opacity: 0.6;
+  opacity: 0.8;
   letter-spacing: 0.02em;
   line-height: 1.8;
   margin: 0;
@@ -179,6 +179,11 @@
   .toolsContainer {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .toolDescription {
+    font-size: clamp(0.9rem, 4.2vw, 1.15rem) !important;
+    opacity: 0.85 !important;
   }
 }
 
