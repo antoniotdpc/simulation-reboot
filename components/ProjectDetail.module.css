@@ -65,6 +65,7 @@
     scrollbar-width: none !important;
     -ms-overflow-style: none !important;
     scrollbar-color: transparent transparent !important;
+    align-items: stretch;
   }
   
   .detailContent::-webkit-scrollbar,
@@ -81,26 +82,30 @@
 
   .detailTitle {
     font-size: clamp(1.2rem, 5vw, 2rem);
-    padding: 0 0.5rem;
+    padding: 0;
     width: 100%;
+    text-align: left;
   }
 
   .contentWrapper {
     flex-direction: column;
     padding-right: 0;
-    gap: 1.5rem;
+    gap: 2rem;
     width: 100%;
+    align-items: stretch;
   }
 
   .leftSection {
     width: 100%;
     order: 1;
+    align-items: stretch;
   }
 
   .detailDescription {
     max-width: 100%;
-    padding: 0.5rem;
+    padding: 0;
     margin-bottom: 1rem;
+    text-align: left;
   }
 
   .toolsContainer {
@@ -108,17 +113,32 @@
     gap: 2rem;
     width: 100%;
     margin-top: 0;
+    padding: 0;
+  }
+
+  .toolItem {
+    text-align: left;
+    width: 100%;
+  }
+
+  .toolName {
+    text-align: left;
+  }
+
+  .toolDescription {
+    text-align: left;
   }
 
   .workflowSection {
     width: 100%;
     order: 2;
-    margin: 1rem 0;
+    margin: 0;
+    align-items: stretch;
   }
 
   .backButton {
-    margin-top: 1rem;
-    padding: 0.5rem;
+    margin-top: 2rem;
+    padding: 0.5rem 0;
     order: 3;
     width: 100%;
     text-align: left;
