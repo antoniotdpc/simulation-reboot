@@ -235,8 +235,15 @@ export default function WorkflowDiagramReels() {
       // Calculate centered position
       const scaledWidth = svgWidth * scale;
       const scaledHeight = svgHeight * scale;
-      const x = (containerWidth - scaledWidth) / 2;
-      const y = (containerHeight - scaledHeight) / 2;
+      let x = (containerWidth - scaledWidth) / 2;
+      let y = (containerHeight - scaledHeight) / 2;
+      
+      // Quick fix: adjust position for mobile
+      const isMobile = window.innerWidth <= 768;
+      if (isMobile) {
+        x = x - 100; // Move left
+        y = y - 80;  // Move up
+      }
       
       setPosition({ x, y });
       setIsInitialized(true);
