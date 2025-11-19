@@ -80,7 +80,9 @@ export default function ProjectDetail({ projectType, onClose }: ProjectDetailPro
             </button>
           </div>
           {content.showWorkflow && 'workflowType' in content && (
-            content.workflowType === 'production' ? <WorkflowDiagram /> : <WorkflowDiagramReels />
+            <div className={styles.workflowSection}>
+              {content.workflowType === 'production' ? <WorkflowDiagram /> : <WorkflowDiagramReels />}
+            </div>
           )}
         </div>
       </div>

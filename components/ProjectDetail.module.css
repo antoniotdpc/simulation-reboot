@@ -46,17 +46,92 @@
 
 @media (max-width: 768px) {
   .detailContent {
-    padding: 2rem 1rem 2rem 1.5rem;
+    padding: 1rem;
+    gap: 1rem;
+    overflow-y: hidden !important;
+    overflow-x: hidden !important;
+    height: 100vh;
+    max-height: 100vh;
+    justify-content: flex-start;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detailTitle {
+    font-size: clamp(1rem, 4vw, 1.5rem) !important;
+    width: 100%;
+    text-align: left;
+    margin: 0 0 0.75rem 0;
+    padding: 0;
+    flex-shrink: 0;
+    line-height: 1.3;
   }
 
   .contentWrapper {
     flex-direction: column;
-    padding-right: 1rem;
+    padding-right: 0;
+    gap: 1rem;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    max-height: calc(100vh - 4rem);
+    overflow: hidden;
+    display: flex;
+  }
+
+  .leftSection {
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .detailDescription {
+    max-width: 100% !important;
+    width: 100%;
+    padding: 0;
+    font-size: clamp(0.65rem, 2.2vw, 0.9rem) !important;
+    line-height: 1.5;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .workflowSection {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Hide back button on mobile since we want everything to fit */
+  .backButton {
+    display: none;
   }
 
   .toolsContainer {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .toolItem {
+    width: 100%;
+  }
+
+  .toolName {
+    font-size: clamp(0.85rem, 3vw, 1.1rem) !important;
+  }
+
+  .toolDescription {
+    font-size: clamp(0.7rem, 2.5vw, 0.95rem) !important;
+  }
+
+  .backButton {
+    margin-top: 1rem;
+    flex-shrink: 0;
   }
 }
 
@@ -102,6 +177,11 @@
   width: 100%;
   gap: 3rem;
   padding-right: 3rem;
+}
+
+.workflowSection {
+  flex: 1;
+  min-width: 0;
 }
 
 .toolsContainer {

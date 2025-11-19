@@ -108,9 +108,16 @@
   }
 
   .titleSlide {
-    font-size: clamp(1.5rem, 8vw, 3rem);
+    font-size: clamp(2.5rem, 12vw, 5rem) !important;
     white-space: normal;
     max-width: 90vw;
+    text-align: center !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: 90vw;
+    padding: 0;
   }
 }
 

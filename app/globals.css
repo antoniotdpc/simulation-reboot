@@ -14,6 +14,19 @@
   display: none;
 }
 
+@media (max-width: 768px) {
+  *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  
+  * {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+}
+
 body {
   background-color: #000;
   color: #FFF;
@@ -30,6 +43,20 @@ body {
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
   overscroll-behavior-y: contain;
+}
+
+@media (max-width: 768px) {
+  .scroll-container {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .scroll-container::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
