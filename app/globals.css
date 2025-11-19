@@ -135,7 +135,7 @@ body::-webkit-scrollbar-thumb {
   /* Mobile: Much bigger text for slides */
   @media (max-width: 768px) {
     .text-responsive {
-      font-size: 6.5vw;
+      font-size: 5.5vw;
       line-height: 1.4;
       font-weight: 400;
     }

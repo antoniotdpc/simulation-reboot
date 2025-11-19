@@ -122,12 +122,12 @@
   
   /* Small text (contact info) stays proportionally smaller */
   .phraseSmall {
-    font-size: 4vw !important;
+    font-size: 3.5vw !important;
   }
   
   /* Go deeper button sizing for mobile */
   .goDeeperButton {
-    font-size: 5vw !important;
+    font-size: 4.5vw !important;
     padding: 1rem !important;
   }
 }
