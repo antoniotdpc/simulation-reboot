@@ -82,12 +82,13 @@ const nodeNames: Record<string, string> = {
 
 export default function WorkflowDiagram() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(0.5);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
   const [lastTouchDistance, setLastTouchDistance] = useState<number | null>(null);
+  const [isInitialized, setIsInitialized] = useState(false);
 
   const handleNodeClick = (nodeId: string) => {
     // Optional: could add click behavior
@@ -188,6 +189,27 @@ export default function WorkflowDiagram() {
       viewport.removeEventListener('wheel', wheelHandler);
     };
   }, []);
+
+  // Initialize zoom to fit content on mount
+  useEffect(() => {
+    if (isInitialized || !containerRef.current) return;
+    
+    const viewport = containerRef.current;
+    const viewportWidth = viewport.clientWidth;
+    const viewportHeight = viewport.clientHeight;
+    
+    // SVG viewBox dimensions
+    const svgWidth = 3598.03;
+    const svgHeight = 2462.12;
+    
+    // Calculate zoom to fit entire content with some padding
+    const scaleX = (viewportWidth * 0.95) / svgWidth;
+    const scaleY = (viewportHeight * 0.95) / svgHeight;
+    const fitZoom = Math.min(scaleX, scaleY);
+    
+    setZoom(fitZoom);
+    setIsInitialized(true);
+  }, [isInitialized]);
 
   const currentDescription = hoveredNode && nodeDescriptions[hoveredNode] 
     ? nodeDescriptions[hoveredNode]
