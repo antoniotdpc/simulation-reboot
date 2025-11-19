@@ -1,0 +1,120 @@
+.detailPanel {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  color: white;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(0.6rem, 1.2vw, 1rem);
+  font-weight: 400;
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  padding: 0;
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+.backButton:hover {
+  opacity: 1;
+  transform: translateX(-2px);
+}
+
+.detailContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 4rem 0 2rem 3rem;
+  overflow-y: auto;
+  gap: 2rem;
+}
+
+.detailTitle {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.8rem);
+  font-weight: 700;
+  color: white;
+  opacity: 0.8;
+  letter-spacing: 0.02em;
+  text-align: left;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.detailDescription {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(0.55rem, 1vw, 0.8rem);
+  font-weight: 300;
+  color: white;
+  opacity: 0.6;
+  letter-spacing: 0.02em;
+  text-align: left;
+  line-height: 1.8;
+  max-width: 350px;
+  margin: 0;
+  padding: 1rem;
+  flex-shrink: 0;
+}
+
+.leftSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+
+.toolsContainer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem 4rem;
+  margin-top: 1rem;
+  max-width: 900px;
+}
+
+.toolItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.toolName {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(0.75rem, 1.3vw, 1rem);
+  font-weight: 600;
+  color: white;
+  opacity: 0.85;
+  letter-spacing: 0.02em;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.toolDescription {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(0.55rem, 1vw, 0.78rem);
+  font-weight: 300;
+  color: white;
+  opacity: 0.6;
+  letter-spacing: 0.02em;
+  line-height: 1.8;
+  margin: 0;
+}
+

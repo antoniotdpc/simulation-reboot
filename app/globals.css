@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background-color: #000;
+  color: #FFF;
+  overflow-x: hidden;
+}
+
+.scroll-container {
+  scroll-snap-stop: always;
+  scroll-padding: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .text-responsive {
+    font-size: clamp(0.6rem, 1.4vw, 2.2rem);
+    line-height: 1.5;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+  }
+}
+
+@keyframes gradientDrift {
+  0% {
+    background-position: -100% 0%;
+  }
+  50% {
+    background-position: 200% 0%;
+  }
+  100% {
+    background-position: -100% 0%;
+  }
+}
+

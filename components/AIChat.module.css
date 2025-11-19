@@ -1,0 +1,19 @@
+/* Typing indicator animation delays */
+.typingDot1 {
+  animation-delay: 0ms;
+}
+
+.typingDot2 {
+  animation-delay: 150ms;
+}
+
+.typingDot3 {
+  animation-delay: 300ms;
+}
+
+/* Textarea height constraints */
+.messageInput {
+  min-height: 40px;
+  max-height: 120px;
+}
+

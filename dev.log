@@ -1,0 +1,41 @@
+
+> portfolio-slides@0.1.0 dev
+> next dev
+
+  ▲ Next.js 14.2.0
+  - Local:        http://localhost:3000
+
+ ✓ Starting...
+ ✓ Ready in 1280ms
+ ○ Compiling / ...
+ ✓ Compiled / in 779ms (522 modules)
+ GET / 200 in 907ms
+ ✓ Compiled in 94ms (268 modules)
+ ✓ Compiled /project/production in 264ms (528 modules)
+ ✓ Compiled /project/illustrator in 104ms (520 modules)
+ ✓ Compiled /project/fun in 74ms (522 modules)
+ ✓ Compiled in 274ms (554 modules)
+ GET / 200 in 58ms
+ ✓ Compiled in 152ms (491 modules)
+ ✓ Compiled in 53ms (468 modules)
+ GET / 200 in 41ms
+ ✓ Compiled in 180ms (482 modules)
+ ✓ Compiled in 141ms (482 modules)
+ ✓ Compiled in 81ms (482 modules)
+ ✓ Compiled in 59ms (248 modules)
+ ✓ Compiled in 40ms (248 modules)
+ ✓ Compiled in 54ms (248 modules)
+ ✓ Compiled in 44ms (248 modules)
+ ✓ Compiled in 162ms (496 modules)
+ ✓ Compiled in 97ms (487 modules)
+ ✓ Compiled in 102ms (487 modules)
+ ✓ Compiled in 92ms (487 modules)
+ ✓ Compiled in 73ms (487 modules)
+ ✓ Compiled in 73ms (496 modules)
+ ✓ Compiled /_not-found in 113ms (476 modules)
+ GET / 404 in 157ms
+ GET /_next/static/css/css-app_globals_css.css?v=1763501401295 404 in 15ms
+ GET /_next/static/chunks/main-app.js?v=1763501401295 404 in 14ms
+ GET /_next/static/chunks/app-pages-internals.js 404 in 15ms
+ HEAD / 404 in 13ms
+[?25h
