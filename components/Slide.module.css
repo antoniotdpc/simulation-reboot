@@ -108,6 +108,9 @@
   }
 
   .titleSlide {
+    top: 15vh !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
     font-size: clamp(2.5rem, 12vw, 5rem) !important;
     white-space: normal;
     max-width: 90vw;
