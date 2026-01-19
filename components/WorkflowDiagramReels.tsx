@@ -130,7 +130,7 @@ const nodeNames: Record<string, string> = {
 
 export default function WorkflowDiagramReels() {
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(0.7);
+  const [zoom, setZoom] = useState(0.45);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
@@ -222,30 +222,25 @@ export default function WorkflowDiagramReels() {
       const container = containerRef.current;
       const containerWidth = container.clientWidth;
       const containerHeight = container.clientHeight;
-      
-      // SVG viewBox dimensions: "0 0 4180.47 3507.05"
+
+      // SVG aspect ratio (must match actual SVG viewBox)
       const svgWidth = 4180.47;
       const svgHeight = 3507.05;
-      
-      // Calculate scale to fit
-      const scaleX = containerWidth / svgWidth;
-      const scaleY = containerHeight / svgHeight;
-      const isMobile = window.innerWidth <= 768;
-      const mobileZoomBoost = isMobile ? 1.4 : 1; // Add 40% zoom on mobile
-      const scale = Math.min(scaleX, scaleY) * zoom * mobileZoomBoost;
-      
-      // Calculate centered position
-      const scaledWidth = svgWidth * scale;
-      const scaledHeight = svgHeight * scale;
-      let x = (containerWidth - scaledWidth) / 2;
-      let y = (containerHeight - scaledHeight) / 2;
-      
-      // Quick fix: adjust position for mobile
-      if (isMobile) {
-        x = x - 50; // Move left
-        y = y - 50;  // Move up
-      }
-      
+      const aspectRatio = svgHeight / svgWidth;
+
+      // Content renders at container width (CSS width: 100%)
+      // Height is determined by aspect ratio
+      const contentWidth = containerWidth;
+      const contentHeight = containerWidth * aspectRatio;
+
+      // After scale(zoom) with transformOrigin: 0 0
+      const scaledWidth = contentWidth * zoom;
+      const scaledHeight = contentHeight * zoom;
+
+      // Center the scaled content
+      const x = (containerWidth - scaledWidth) / 2;
+      const y = (containerHeight - scaledHeight) / 2;
+
       setPosition({ x, y });
       setIsInitialized(true);
     }
@@ -258,13 +253,32 @@ export default function WorkflowDiagramReels() {
     const wheelHandler = (e: WheelEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      
-      const delta = e.deltaY * -0.002;
-      setZoom((prev) => Math.min(Math.max(prev + delta, 0.3), 4));
+
+      // Get mouse position relative to container
+      const rect = viewport.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      // Determine zoom delta - trackpad pinch sends ctrlKey with smaller deltaY
+      const isTrackpad = e.ctrlKey || Math.abs(e.deltaY) < 50;
+      const delta = isTrackpad ? e.deltaY * -0.01 : e.deltaY * -0.002;
+
+      setZoom((prevZoom) => {
+        const newZoom = Math.min(Math.max(prevZoom + delta, 0.3), 4);
+        const zoomRatio = newZoom / prevZoom;
+
+        // Adjust position to zoom towards mouse point
+        setPosition((prevPos) => ({
+          x: mouseX - (mouseX - prevPos.x) * zoomRatio,
+          y: mouseY - (mouseY - prevPos.y) * zoomRatio,
+        }));
+
+        return newZoom;
+      });
     };
 
     viewport.addEventListener('wheel', wheelHandler, { passive: false });
-    
+
     return () => {
       viewport.removeEventListener('wheel', wheelHandler);
     };
@@ -288,11 +302,11 @@ export default function WorkflowDiagramReels() {
         onTouchEnd={handleTouchEnd}
         style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
       >
-        <div 
+        <div
           className={styles.svgWrapper}
           style={{
             transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,
-            transformOrigin: 'center center',
+            transformOrigin: '0 0',
           }}
         >
           {/* Load the SVG as an image */}

@@ -11,11 +11,14 @@ const SCROLL_CHANGE_THRESHOLD = 0.5; // Minimum scroll change (px) to trigger re
 
 interface ContinuousDotFieldProps {
   scrollRef: RefObject<HTMLDivElement>;
+  paused?: boolean;
 }
 
-export default function ContinuousDotField({ scrollRef }: ContinuousDotFieldProps) {
+export default function ContinuousDotField({ scrollRef, paused = false }: ContinuousDotFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number | null>(null);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
   const currentOpacityRef = useRef(DOT_OPACITY);
   const lastScrollOffset = useRef(0);
   const needsRedraw = useRef(true);
@@ -65,6 +68,12 @@ export default function ContinuousDotField({ scrollRef }: ContinuousDotFieldProp
           cancelAnimationFrame(animationRef.current);
           animationRef.current = null;
         }
+        return;
+      }
+
+      // Skip drawing when paused but keep loop alive
+      if (pausedRef.current) {
+        animationRef.current = requestAnimationFrame(animate);
         return;
       }
 

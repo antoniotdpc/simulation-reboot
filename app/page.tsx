@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ContinuousDotField from "@/components/ContinuousDotField";
 import LoadingScreen from "@/components/LoadingScreen";
 import ErrorBoundary from "@/components/ErrorBoundary";
@@ -31,7 +31,7 @@ const slides = [
     id: 2,
     content: [
       { text: "You build expertise for years,", image: null },
-      { text: "and then everything shifts.", image: null, bold: true },
+      { text: "and then everything shifts.", image: null },
       { text: "", image: null },
       { text: "", image: null },
       { text: "Every month, there's something", image: null },
@@ -42,17 +42,17 @@ const slides = [
     id: 3,
     content: [
       { text: "I followed the usual path:", image: null },
-      { text: "good schools, a Design degree,", image: null },
+      { text: "a Design degree, freelance work,", image: null },
       { text: "two years of Prepress work.", image: null },
       { text: "", image: null },
       { text: "Then it became clear:", image: null },
-      { text: "the old pace was gone.", image: null, bold: true },
+      { text: "the old pace was gone.", image: null },
     ],
   },
   {
     id: 4,
     content: [
-      { text: "So I adapted.", image: null, bold: true },
+      { text: "So I adapted.", image: null },
     ],
   },
   {
@@ -88,18 +88,18 @@ const slides = [
     id: 8,
     content: [
       { text: "And one thing became clear:", image: null },
-      { text: "what matters now is curiosity, not certainty.", image: null, boldWords: ["curiosity, not certainty"] },
+      { text: "what matters now is curiosity, not certainty.", image: null },
       { text: "Those who learn early become the reference.", image: null },
-      { text: "Speed decides who leads.", image: null, bold: true },
+      { text: "Speed decides who leads.", image: null },
     ],
   },
   {
     id: 9,
     content: [
-      { text: "If you value action over words,", image: null, boldWords: ["action over words"] },
-      { text: "solving over complaining,", image: null, boldWords: ["solving over complaining"] },
+      { text: "If you value action over words,", image: null },
+      { text: "solving over complaining,", image: null },
       { text: "", image: null },
-      { text: "let's build what's next.", image: null, bold: true },
+      { text: "let's build what's next.", image: null },
       { text: "", image: null },
       { text: "", image: null },
       { text: "António Portugal e Castro", image: null, thin: true, small: true },
@@ -118,6 +118,8 @@ const allImages: string[] = slides.flatMap(slide =>
 
 export default function Home() {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const animationFrameRef = useRef<number | null>(null);
+  const isAnimatingRef = useRef(false);
   const [showChat, setShowChat] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [showContent, setShowContent] = useState(false);
@@ -125,6 +127,11 @@ export default function Home() {
   const [activeProject, setActiveProject] = useState<ProjectType | null>(null);
   const [renderedProject, setRenderedProject] = useState<ProjectType | null>(null);
   const isDetailOpen = activeProject !== null;
+  const isDetailOpenRef = useRef(isDetailOpen);
+  isDetailOpenRef.current = isDetailOpen;
+
+  const handleLoadingComplete = useCallback(() => setIsLoading(false), []);
+  const handleCloseProject = useCallback(() => setActiveProject(null), []);
 
   useEffect(() => {
     if (!isLoading) {
@@ -152,11 +159,8 @@ export default function Home() {
   }, [activeProject]);
 
   useEffect(() => {
-    let isAnimating = false;
-    let animationFrame: number | null = null;
     let isMounted = true;
     let touchStartY = 0;
-    let touchStartTime = 0;
     
     const customEase = (t: number): number => {
       // Começa mais rápido, depois desacelera suavemente
@@ -169,9 +173,9 @@ export default function Home() {
       if (!scroller || !isMounted) return;
 
       // Cancel any existing animation first
-      if (animationFrame !== null) {
-        cancelAnimationFrame(animationFrame);
-        animationFrame = null;
+      if (animationFrameRef.current !== null) {
+        cancelAnimationFrame(animationFrameRef.current);
+        animationFrameRef.current = null;
       }
 
       const startPosition = scroller.scrollTop;
@@ -181,8 +185,8 @@ export default function Home() {
       const animate = (currentTime: number) => {
         // Early exit if component unmounted
         if (!isMounted) {
-          animationFrame = null;
-          isAnimating = false;
+          animationFrameRef.current = null;
+          isAnimatingRef.current = false;
           return;
         }
 
@@ -195,23 +199,23 @@ export default function Home() {
         }
 
         if (progress < 1 && isMounted) {
-          animationFrame = requestAnimationFrame(animate);
+          animationFrameRef.current = requestAnimationFrame(animate);
         } else {
-          isAnimating = false;
-          animationFrame = null;
+          isAnimatingRef.current = false;
+          animationFrameRef.current = null;
         }
       };
 
-      animationFrame = requestAnimationFrame(animate);
+      animationFrameRef.current = requestAnimationFrame(animate);
     };
 
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      
-      if (isAnimating || !isMounted) {
+
+      if (isAnimatingRef.current || !isMounted) {
         return;
       }
-      
+
       const scroller = scrollerRef.current;
       if (!scroller) return;
 
@@ -231,14 +235,13 @@ export default function Home() {
       }
       
           if (targetSlide !== currentSlide) {
-            isAnimating = true;
+            isAnimatingRef.current = true;
             smoothScrollTo(targetSlide * slideHeight, SCROLL_DURATION);
           }
     };
 
     const handleTouchStart = (e: TouchEvent) => {
       touchStartY = e.touches[0].clientY;
-      touchStartTime = Date.now();
     };
 
     const handleTouchMove = (e: TouchEvent) => {
@@ -247,12 +250,6 @@ export default function Home() {
       if (scroller && scroller.scrollTop === 0 && e.touches[0].clientY > touchStartY) {
         e.preventDefault();
       }
-      // Don't prevent normal scroll - let CSS scroll-snap handle it
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      // Don't interfere - let CSS scroll-snap handle all touch scrolling
-      // Custom animation was preventing native scroll behavior
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -263,13 +260,13 @@ export default function Home() {
 
       // Horizontal navigation (Left/Right arrows) - handle detail panel
       if (e.key === 'ArrowLeft') {
-        if (isDetailOpen) {
+        if (isDetailOpenRef.current) {
           e.preventDefault();
           setActiveProject(null);
         }
         return;
       } else if (e.key === 'ArrowRight') {
-        if (!isDetailOpen) {
+        if (!isDetailOpenRef.current) {
           // Find current slide and check if it has a project
           const scroller = scrollerRef.current;
           if (scroller) {
@@ -289,7 +286,7 @@ export default function Home() {
       // Prevent default scroll behavior for vertical arrows
       e.preventDefault();
 
-      if (isAnimating || !isMounted) {
+      if (isAnimatingRef.current || !isMounted) {
         return;
       }
 
@@ -311,7 +308,7 @@ export default function Home() {
 
       // Only animate if target changed (vertical navigation)
       if (targetSlide !== currentSlide) {
-        isAnimating = true;
+        isAnimatingRef.current = true;
         smoothScrollTo(targetSlide * slideHeight, SCROLL_DURATION);
       }
     };
@@ -322,8 +319,7 @@ export default function Home() {
       scroller.addEventListener("wheel", handleWheel, { passive: false });
       // Mobile: Use passive listeners for better performance, let CSS scroll-snap handle snapping
       scroller.addEventListener("touchstart", handleTouchStart, { passive: true });
-      scroller.addEventListener("touchmove", handleTouchMove, { passive: false }); // Need non-passive to prevent pull-to-refresh
-      // No touchend handler - let native scroll-snap work
+      scroller.addEventListener("touchmove", handleTouchMove, { passive: false });
     }
 
     // Add keyboard listener to window
@@ -332,14 +328,14 @@ export default function Home() {
     return () => {
       // Set unmounted flag first to stop any running animations
       isMounted = false;
-      isAnimating = false;
-      
+      isAnimatingRef.current = false;
+
       // Cancel any pending animation frame
-      if (animationFrame !== null) {
-        cancelAnimationFrame(animationFrame);
-        animationFrame = null;
+      if (animationFrameRef.current !== null) {
+        cancelAnimationFrame(animationFrameRef.current);
+        animationFrameRef.current = null;
       }
-      
+
       // Remove event listeners
       if (scroller) {
         scroller.removeEventListener("wheel", handleWheel);
@@ -348,16 +344,17 @@ export default function Home() {
       }
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isDetailOpen, activeProject]);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && entry.intersectionRatio >= CHAT_VISIBILITY_THRESHOLD) {
             setShowChat(true);
+            observer.disconnect();
           }
         });
       },
@@ -384,7 +381,7 @@ export default function Home() {
         >
           <LoadingScreen
             images={allImages}
-            onLoadingComplete={() => setIsLoading(false)}
+            onLoadingComplete={handleLoadingComplete}
           />
         </ErrorBoundary>
       )}
@@ -400,7 +397,7 @@ export default function Home() {
               componentName="Dot Field Animation"
               fallback={<div />}
             >
-              <ContinuousDotField scrollRef={scrollerRef} />
+              <ContinuousDotField scrollRef={scrollerRef} paused={isDetailOpen} />
             </ErrorBoundary>
           </div>
           <div
@@ -459,7 +456,7 @@ export default function Home() {
               componentName="Dot Field Animation"
               fallback={<div />}
             >
-              <ContinuousDotField scrollRef={scrollerRef} />
+              <ContinuousDotField scrollRef={scrollerRef} paused={!isDetailOpen} />
             </ErrorBoundary>
           </div>
           
@@ -472,9 +469,9 @@ export default function Home() {
                 </div>
               }
             >
-              <ProjectDetail 
-                projectType={renderedProject} 
-                onClose={() => setActiveProject(null)} 
+              <ProjectDetail
+                projectType={renderedProject}
+                onClose={handleCloseProject}
               />
             </ErrorBoundary>
           )}
